@@ -26,8 +26,6 @@ body {
 
 .drawer {
     position: absolute;
-    top: 50px;
-    left: 50px;
     box-sizing: border-box;
     width: 300px;
     height: 150px;
@@ -38,8 +36,8 @@ body {
 
 .magnifying-glass {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: -10;
+    left: -10;
     width: 100px;
     height: 100px;
     background-color: rgba(173, 216, 230, 0.35);
@@ -71,6 +69,11 @@ body {
     background-size: 50px;
     background-repeat: no-repeat;
     background-position: center;
+    transition: background-size 0.3s;
+}
+
+.object.big {
+    background-size: 80px;
 }
 
 #website {
@@ -96,4 +99,96 @@ body {
 #autism {
     top: 280px;
     left: 480px;
+}
+
+#website-drawer {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-website #website-drawer {
+    transform: translateY(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage,
+.drawer {
+    transition: transform 0.6s;
+}
+
+.stage.open-website {
+    transform: translateY(100px);
+    transition: transform 0.6s 0.4s;
+}
+
+#autism-drawer {
+    bottom: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+#helldiver-drawer {
+    top: 50%;
+    left: 8px;
+    width: 320px;
+    height: 300px;
+    margin-top: -150px;
+}
+
+#finals-drawer {
+    top: 50%;
+    right: 8px;
+    width: 320px;
+    height: 300px;
+    margin-top: -150px;
+}
+
+#ron-drawer {
+    top: 50%;
+    left: 50%;
+    width: 420px;
+    height: 300px;
+    margin: -150px 0 0 -210px;
+    z-index: 2;
+    transform: scale(0);
+}
+
+.stage.open-autism {
+    transform: translateY(-100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-autism #autism-drawer {
+    transform: translateY(100%);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-helldiver {
+    transform: translateX(150px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-helldiver #helldiver-drawer {
+    transform: translateX(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-finals {
+    transform: translateX(-150px);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-squad #finals-drawer {
+    transform: translateX(100%);
+    transition: transform 0.6s 0.4s;
+}
+
+.stage.open-judge #ron-drawer {
+    transform: scale(1);
+    transition: transform 0.6s 0.4s;
 }
